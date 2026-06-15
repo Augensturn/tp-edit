@@ -88,14 +88,39 @@
 	}
 }
 .tiptap code {
-	all: unset; /* 重置浏览器默认样式 */
-	background-color: #f3f4f6;
-	padding: 0 0.25rem;
-	border-radius: 0.25rem;
-	font-family: "Source Code Pro", monospace;
-	/* font-size: 0.7em; */
-	content: normal;
+	all: unset; /* 重置所有默认样式 */
+	background-color: #f3f4f6; /* 浅灰色背景，适合正文 */
+	padding: 0.1em 0.3em;
+	border-radius: 0.3rem;
+	font-family: "Source Code Pro", "Courier New", monospace;
+	font-size: 0.9em;
+	/* 注意：这里不设置 color，让它继承父文本颜色 */
 }
+
+/* 2. 代码块样式（pre > code） */
+.tiptap pre {
+	background-color: #f3f4f6; /* 深蓝色背景，适合代码 */
+	color: #364152; /* 浅灰色文字 */
+	padding: 1rem;
+	border-radius: 0.75rem;
+	margin: 1rem 0;
+	overflow-x: auto;
+	font-family: "Source Code Pro", "Courier New", monospace;
+	font-size: 0.95em;
+	line-height: 1.5;
+	counter-reset: line;
+}
+
+/* 代码块中的 code 元素 */
+.tiptap pre code {
+	background: none; /* 移除背景，由 pre 承担 */
+	color: inherit; /* ✅ 继承自 pre 的 color (#e2e8f0) */
+	padding: 0;
+	margin: 0;
+	all: unset; /* 可选：完全重置，再由 pre 控制 */
+	/* 注意：all: unset 会清除 color，所以必须加上 color: inherit */
+}
+
 .tiptap code::before,
 .tiptap code::after {
 	content: none;

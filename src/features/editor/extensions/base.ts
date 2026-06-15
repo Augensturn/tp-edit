@@ -6,10 +6,10 @@ import Highlight from "@tiptap/extension-highlight";
 import { TextStyle } from "@tiptap/extension-text-style";
 import Color from "@tiptap/extension-color";
 import TextAlign from "@tiptap/extension-text-align";
-import CodeBlock from "@tiptap/extension-code-block";
 import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
-
+import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
+import { lowlight } from "lowlight/lib/common";
 export const baseExtensions = [
 	StarterKit.configure({
 		heading: {
@@ -32,7 +32,9 @@ export const baseExtensions = [
 	TextAlign.configure({
 		types: ["heading", "paragraph", "listItem", "taskItem"],
 	}),
-	CodeBlock,
+	CodeBlockLowlight.configure({
+		lowlight,
+	}),
 	TaskList,
 	TaskItem.configure({
 		nested: true, // 支持嵌套任务

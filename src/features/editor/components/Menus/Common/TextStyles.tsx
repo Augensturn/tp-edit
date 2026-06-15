@@ -8,6 +8,7 @@ import {
 	Strikethrough as IconStrikethrough,
 	Underline as IconUnderline,
 	Link as IconLink,
+	Terminal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -73,6 +74,13 @@ const TextStyles = ({ editor }: Props) => {
 			isActive: () => editor.isActive("code"),
 			command: () => editor.chain().focus().toggleCode().run(),
 			icon: IconCode,
+			type: "button",
+		},
+		{
+			name: "Code Block",
+			isActive: () => editor.isActive("codeBlock"),
+			command: () => editor.chain().focus().toggleCodeBlock().run(),
+			icon: Terminal,
 			type: "button",
 		},
 		{
