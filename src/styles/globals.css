@@ -176,3 +176,9 @@ blockquote::after {
 		@apply bg-background text-foreground;
 	}
 }
+
+.tiptap a {
+	color: #3b82f6;
+	text-decoration: underline;
+	cursor: pointer;
+}

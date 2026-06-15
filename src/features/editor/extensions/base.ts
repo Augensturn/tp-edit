@@ -23,7 +23,10 @@ export const baseExtensions = [
 			"before:content-[attr(data-placeholder)] before:text-gray-400 before:float-left before:h-0",
 	}),
 	Underline,
-	Link,
+	Link.configure({
+		openOnClick: false,
+		autolink: true,
+	}),
 	TextStyle,
 	Color,
 	Highlight.configure({

@@ -42,6 +42,8 @@ const Tiptap = () => {
 			</div>
 		);
 
+	if (!editor) return null;
+
 	return (
 		<div className="relative h-screen w-[1200px] bg-white">
 			<FixedMenuComp editor={editor} />

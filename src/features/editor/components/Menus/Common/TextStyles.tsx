@@ -25,9 +25,10 @@ interface BubbleMenuItem {
 
 interface Props {
 	editor: Editor | null;
+	onLinkClick?: () => void;
 }
 
-const TextStyles = ({ editor }: Props) => {
+const TextStyles = ({ editor, onLinkClick }: Props) => {
 	//监听颜色
 	const [, setUpdate] = useState(0);
 	useEffect(() => {
@@ -87,14 +88,11 @@ const TextStyles = ({ editor }: Props) => {
 			name: "Link",
 			isActive: () => editor.isActive("link"),
 			command: () => {
-				const url = prompt("请输入链接 URL");
-				if (url)
-					editor
-						.chain()
-						.focus()
-						.extendMarkRange("link")
-						.setLink({ href: url })
-						.run();
+				if (onLinkClick) {
+					onLinkClick();
+				} else if (editor.isActive("link")) {
+					editor.chain().focus().unsetLink().run();
+				}
 			},
 			icon: IconLink,
 			type: "button",
@@ -104,6 +102,11 @@ const TextStyles = ({ editor }: Props) => {
 	return (
 		<div className="flex items-center gap-1">
 			{buttonItems.map((item) => {
+				if (item.name === "Link" && !onLinkClick) {
+					// If it's the link button and there's no onLinkClick, don't render it.
+					// This is for the FixedMenu.
+					return null;
+				}
 				if (!item.icon) return null;
 				const Icon = item.icon;
 				return (
